@@ -1,0 +1,340 @@
+/* 
+   航空機票即時查詢回報系統 — 海洋清爽風 (Ocean Refreshing Theme)
+   基於 SKILL.md 視覺規範實作
+*/
+
+:root {
+    /* 色彩系統 — 方案 B：海洋清爽風 */
+    --color-bg: #E0F7FA;
+    --color-surface: #FFFFFF;
+    --color-primary: #006064;         /* 深海藍綠 */
+    --color-primary-light: #00838F;
+    --color-primary-dark: #004D40;
+    --color-accent: #00BFA5;          /* 亮青色 */
+    --color-accent-light: #1DE9B6;
+    --color-success: #00C853;
+    --color-danger: #FF1744;
+    --color-warning: #FFD600;
+    --color-text: #1A1A2E;
+    --color-text-secondary: #5C6B7A;
+    --color-text-muted: #9BA8B7;
+    --color-border: #B2EBF2;
+    
+    /* 漸層系統 */
+    --grad-sky: linear-gradient(135deg, #006064 0%, #00838F 50%, #0097A7 100%);
+    --grad-sunset: linear-gradient(135deg, #00BFA5 0%, #1DE9B6 100%);
+    --grad-night: linear-gradient(180deg, #004D40 0%, #006064 100%);
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    
+    /* 間距與圓角 */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-2xl: 48px;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    
+    /* 陰影 */
+    --shadow-sm: 0 2px 4px rgba(0, 96, 100, 0.05);
+    --shadow-md: 0 4px 12px rgba(0, 96, 100, 0.1);
+    --shadow-lg: 0 8px 24px rgba(0, 96, 100, 0.15);
+    --shadow-glow: 0 0 15px rgba(0, 191, 165, 0.4);
+}
+
+/* 全域設定 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--space-md);
+}
+
+/* 頁首 Header */
+header {
+    height: 64px;
+    background: var(--grad-sky);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    align-items: center;
+}
+
+header .container {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    color: white;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.header-tools {
+    display: flex;
+    gap: var(--space-md);
+}
+
+.icon-btn {
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.icon-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: scale(1.1);
+}
+
+/* Hero 區塊 */
+.hero {
+    padding: var(--space-2xl) 0;
+    text-align: center;
+    background: var(--grad-sky);
+    color: white;
+    border-bottom-left-radius: 40px;
+    border-bottom-right-radius: 40px;
+    margin-bottom: var(--space-2xl);
+}
+
+.hero h1 {
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: var(--space-sm);
+}
+
+.hero p {
+    font-size: 18px;
+    opacity: 0.9;
+    margin-bottom: var(--space-xl);
+}
+
+/* 查詢面板 */
+.search-card {
+    background: var(--color-surface);
+    padding: var(--space-lg);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    margin-top: -80px;
+    position: relative;
+    z-index: 10;
+}
+
+.search-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-md);
+    align-items: flex-end;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    text-align: left;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+}
+
+.form-control {
+    height: 44px;
+    padding: 0 var(--space-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: 16px;
+    outline: none;
+    transition: all 0.2s;
+}
+
+.form-control:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(0, 96, 100, 0.1);
+}
+
+.btn-search {
+    background: var(--grad-sunset);
+    color: white;
+    border: none;
+    height: 44px;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    transition: all 0.2s;
+}
+
+.btn-search:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* 儀表板區域 */
+.dashboard {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: var(--space-lg);
+    margin-top: var(--space-xl);
+}
+
+@media (max-width: 992px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+}
+
+.card {
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
+}
+
+.card-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: var(--space-md);
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    color: var(--color-primary);
+}
+
+/* 比價表格 */
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: rgba(0, 96, 100, 0.05);
+    text-align: left;
+    padding: var(--space-md);
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+td {
+    padding: var(--space-md);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.price-text {
+    font-family: "Fira Code", monospace;
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+.lowest-badge {
+    background: var(--color-accent);
+    color: white;
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+}
+
+/* 趨勢圖卡片 */
+.chart-container {
+    height: 300px;
+    width: 100%;
+}
+
+/* 最低價大卡片 */
+.price-card {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: var(--space-xl);
+    position: relative;
+    overflow: hidden;
+}
+
+.price-card .badge {
+    position: absolute;
+    top: var(--space-md);
+    left: var(--space-md);
+    background: var(--grad-sunset);
+    color: white;
+    padding: var(--space-xs) var(--space-md);
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.price-card .amount {
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--color-primary);
+    font-family: "Fira Code", monospace;
+    margin: var(--space-md) 0;
+}
+
+.price-card .route {
+    font-size: 16px;
+    color: var(--color-text-secondary);
+}
+
+.price-card.alert {
+    border: 2px solid var(--color-accent);
+    animation: alert-pulse 2s infinite;
+}
+
+@keyframes alert-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(0, 191, 165, 0.4); }
+    50% { box-shadow: 0 0 20px 8px rgba(0, 191, 165, 0.15); }
+}
+
+/* 頁尾 */
+footer {
+    margin-top: var(--space-2xl);
+    padding: var(--space-2xl) 0;
+    background: var(--grad-night);
+    color: rgba(255, 255, 255, 0.7);
+    text-align: center;
+    font-size: 14px;
+}

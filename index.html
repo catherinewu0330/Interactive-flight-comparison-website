@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>航空機票即時查詢回報系統 — 海洋清爽風</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&family=Fira+Code:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i data-lucide="plane"></i>
+                <span>海洋機票監控</span>
+            </div>
+            <div class="header-tools">
+                <button class="icon-btn" title="深色模式"><i data-lucide="moon"></i></button>
+                <button class="icon-btn" title="設定"><i data-lucide="settings"></i></button>
+                <button class="icon-btn" title="GitHub"><i data-lucide="github"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>清爽啟航，低價不漏接</h1>
+                <p>全球航班即時監控，精準鎖定最划算的飛行時刻</p>
+            </div>
+        </section>
+
+        <!-- Search Panel -->
+        <div class="container">
+            <div class="search-card">
+                <form id="searchForm" class="search-grid">
+                    <div class="form-group">
+                        <label>目的地</label>
+                        <select class="form-control" id="destination" required>
+                            <option value="沖繩">沖繩 OKA</option>
+                            <option value="大阪">大阪 OSA</option>
+                            <option value="東京">東京 TYO</option>
+                            <option value="福岡">福岡 FUK</option>
+                            <option value="首爾">首爾 SEL</option>
+                            <option value="釜山">釜山 PUS</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>出發日期</label>
+                        <input type="date" class="form-control" id="departDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>回程日期</label>
+                        <input type="date" class="form-control" id="returnDate">
+                    </div>
+                    <div class="form-group">
+                        <label>價格門檻 (TWD)</label>
+                        <input type="number" class="form-control" id="threshold" value="10000" step="500">
+                    </div>
+                    <div class="form-group">
+                        <button type="submit" class="btn-search">
+                            <i data-lucide="search"></i>
+                            立即查詢
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard">
+                <!-- Left Column: Table & Chart -->
+                <div class="display-main">
+                    <div class="card" style="margin-bottom: var(--space-lg);">
+                        <div class="card-title">
+                            <i data-lucide="bar-chart-3"></i>
+                            價格趨勢圖
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="priceChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">
+                            <i data-lucide="list"></i>
+                            近期日期比價表
+                        </div>
+                        <div class="table-container">
+                            <table id="priceTable">
+                                <thead>
+                                    <tr>
+                                        <th>出發日期 - 回程日期</th>
+                                        <th>機票價格</th>
+                                        <th>狀態</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Dynamic Rows -->
+                                    <tr>
+                                        <td colspan="3" style="text-align: center; color: var(--color-text-muted);">尚未有查詢結果</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Lowest Price Card & Monitor -->
+                <div class="display-sidebar">
+                    <div class="card price-card" id="bestPriceCard">
+                        <div class="badge">近期最低</div>
+                        <div class="route" id="bestRoute">台北 → 請選擇目的地</div>
+                        <div class="amount" id="bestAmount">--</div>
+                        <p id="bestDate">--</p>
+                        <button class="btn-search" style="width: 100%; margin-top: var(--space-md); background: var(--grad-night);">
+                            <i data-lucide="bell"></i>
+                            啟動監控
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>資料來源：IATA (International Air Transport Association) via Trip.com</p>
+            <p style="margin-top: var(--space-xs);">© 2026 海洋機票監控系統 | 黃仁蝦機票監控 v2.0 | Licensed under IATA Open Data</p>
+        </div>
+    </footer>
+
+    <!-- Custom JS -->
+    <script src="js/app.js"></script>
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
